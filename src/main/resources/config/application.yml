@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: eventos-reactivo
+  resilience4j:
+    circuitbreaker:
+      configs:
+        defaultConfig:
+          registerHealthIndicator: true
+          slidingWindowSize: 10
+          minimumNumberOfCalls: 5
+          failureRateThreshold: 50
+          waitDurationInOpenState: 10000
+          automaticTransitionFromOpenToHalfOpenEnabled: true
+      instances:
+        eventoService:
+          baseConfig: defaultConfig
